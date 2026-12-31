@@ -42,4 +42,25 @@ public abstract  class myAbstractSpaceship implements Spaceship {
         return this.commissionYear;
     }
 
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof myAbstractSpaceship abstractSpaceship) {
+            return this.name.equals(abstractSpaceship.name);
+        }
+
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.name.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() + "\n\tName=" + getName() + "\n\tCommissionYear=" + getCommissionYear()
+                + "\n\tMaximalSpeed=" + getMaximalSpeed() + "\n\tFirePower=" + getFirePower() + "\n\tCrewMembers="
+                + getCrewMembers().size() + "\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost();
+    }
 }
