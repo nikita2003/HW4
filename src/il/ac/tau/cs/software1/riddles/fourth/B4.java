@@ -1,6 +1,28 @@
 package il.ac.tau.cs.software1.riddles.fourth;
 
+import java.util.Iterator;
 
-public class B4 {
+public class B4 implements Iterator<String> {
+    private String[] strings;
+    private int k;
+    private int count;
+
+    public B4(String[] strings, int k) {
+        this.strings = strings;
+        this.k = k;
+    }
+
+    @Override
+    public boolean hasNext() {
+        return count < strings.length*k;
+    }
+
+    @Override
+    public String next() {
+        String current = strings[count % strings.length];
+
+        count++;
+        return current;
+    }
 	
 }
